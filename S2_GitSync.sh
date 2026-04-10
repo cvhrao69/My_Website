@@ -1,7 +1,7 @@
 
-cd /Personal/AI/AI_Applications && git remote -v
+cd /home/raoc/My_Website && git remote -v
 
-cd /Personal/AI/AI_Applications
+cd /home/raoc/My_Website
 
 # 1. Check current status
 git status
@@ -10,7 +10,7 @@ git status
 git add .
 
 # 3. Commit with a message
-git commit -m "File copy add, file save add, Randon display added 2026_04_01_11_27am"
+git commit -m "Sync on Apr 10th "
 
 # 4. Push to GitHub
 git push origin main
