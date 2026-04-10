@@ -10,7 +10,7 @@ git status
 git add .
 
 # 3. Commit with a message
-git commit -m "Sync on Apr 10th "
+git commit -m "Can drag icons now"
 
 # 4. Push to GitHub
 git push origin main

@@ -369,6 +369,22 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      position: relative;
+    }
+    .link-card .link-drag-handle {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      cursor: grab;
+      opacity: 0.3;
+      font-size: 15px;
+      z-index: 2;
+      user-select: none;
+      transition: opacity 0.2s;
+    }
+    .link-card:hover .link-drag-handle { opacity: 0.8; }
+    .link-card.dragging { opacity: 0.4; }
+    .link-card.drag-over { border: 2px dashed var(--btn-color); }
     }
     .link-card:hover {
       transform: translateY(-4px);
@@ -603,77 +619,78 @@
     <div class="widget section-widget" data-section-id="general">
       <h2 class="section-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🌐</span> General</h2>
       <div class="links-grid">
-        <a class="link-card" href="https://www.google.com" target="_blank"><img src="images/Google.jpg" alt="Google"><span class="label">Google</span></a>
-        <a class="link-card" href="https://www.gmail.com" target="_blank"><img src="images/Gmail.jpg" alt="Gmail"><span class="label">Gmail</span></a>
-        <a class="link-card" href="https://www.facebook.com" target="_blank"><img src="images/FaceBook.jpg" alt="Facebook"><span class="label">Facebook</span></a>
-        <a class="link-card" href="https://web.whatsapp.com/" target="_blank"><img src="images/WhatsApp_Logo_2.png" alt="WhatsApp"><span class="label">WhatsApp Web</span></a>
-        <a class="link-card" href="https://ring.com/users/sign_in" target="_blank"><img src="images/Ring.PNG" alt="Ring"><span class="label">Ring (cvhrao - V)</span></a>
-        <a class="link-card" href="https://www.ahs.com/my-account" target="_blank"><img src="images/ahs.png" alt="AHS"><span class="label">American Home Shield</span></a>
-        <a class="link-card" href="https://photos.google.com/" target="_blank"><img src="images/google_photos.png" alt="Google Photos"><span class="label">Google Photos</span></a>
-        <a class="link-card" href="https://drive.google.com/" target="_blank"><img src="images/google_drive.png" alt="Google Drive"><span class="label">Google Drive</span></a>
-        <a class="link-card" href="https://calendar.google.com/" target="_blank"><img src="images/google_calendar.png" alt="Google Calendar"><span class="label">Google Calendar</span></a>
-        <a class="link-card" href="https://www.calculator.net/" target="_blank"><img src="images/calculator.png" alt="Calculator"><span class="label">Calculator</span></a>
+        <div class="link-card" data-href="https://www.google.com"><span class="link-drag-handle">⠿</span><img src="images/Google.jpg" alt="Google"><span class="label">Google</span></div>
+        <div class="link-card" data-href="https://www.gmail.com"><span class="link-drag-handle">⠿</span><img src="images/Gmail.jpg" alt="Gmail"><span class="label">Gmail</span></div>
+        <div class="link-card" data-href="https://www.facebook.com"><span class="link-drag-handle">⠿</span><img src="images/FaceBook.jpg" alt="Facebook"><span class="label">Facebook</span></div>
+        <div class="link-card" data-href="https://web.whatsapp.com/"><span class="link-drag-handle">⠿</span><img src="images/WhatsApp_Logo_2.png" alt="WhatsApp"><span class="label">WhatsApp Web</span></div>
+        <div class="link-card" data-href="https://ring.com/users/sign_in"><span class="link-drag-handle">⠿</span><img src="images/Ring.PNG" alt="Ring"><span class="label">Ring (cvhrao - V)</span></div>
+        <div class="link-card" data-href="https://www.ahs.com/my-account"><span class="link-drag-handle">⠿</span><img src="images/ahs.png" alt="AHS"><span class="label">American Home Shield</span></div>
+        <div class="link-card" data-href="https://photos.google.com/"><span class="link-drag-handle">⠿</span><img src="images/google_photos.png" alt="Google Photos"><span class="label">Google Photos</span></div>
+        <div class="link-card" data-href="https://drive.google.com/"><span class="link-drag-handle">⠿</span><img src="images/google_drive.png" alt="Google Drive"><span class="label">Google Drive</span></div>
+        <div class="link-card" data-href="https://calendar.google.com/"><span class="link-drag-handle">⠿</span><img src="images/google_calendar.png" alt="Google Calendar"><span class="label">Google Calendar</span></div>
+        <div class="link-card" data-href="https://www.calculator.net/"><span class="link-drag-handle">⠿</span><img src="images/calculator.png" alt="Calculator"><span class="label">Calculator</span></div>
       </div>
     </div>
 
     <div class="widget section-widget" data-section-id="ai">
       <h2 class="section-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🤖</span> AI</h2>
       <div class="links-grid">
-        <a class="link-card" href="https://github.com" target="_blank"><img src="images/github.png" alt="GitHub"><span class="label">GitHub</span></a>
-        <a class="link-card" href="https://chatgpt.com" target="_blank"><img src="images/chatgpt.png" alt="ChatGPT"><span class="label">ChatGPT</span></a>
-        <a class="link-card" href="https://gemini.google.com" target="_blank"><img src="images/gemini.png" alt="Gemini"><span class="label">Google Gemini</span></a>
-        <a class="link-card" href="https://grok.com" target="_blank"><img src="images/grok.png" alt="Grok"><span class="label">Grok (xAI)</span></a>
-        <a class="link-card" href="https://claude.ai" target="_blank"><img src="images/claude.png" alt="Claude"><span class="label">Claude</span></a>
-        <a class="link-card" href="https://copilot.microsoft.com" target="_blank"><img src="images/copilot.png" alt="Copilot"><span class="label">Microsoft Copilot</span></a>
-        <a class="link-card" href="https://www.perplexity.ai" target="_blank"><img src="images/perplexity.png" alt="Perplexity"><span class="label">Perplexity</span></a>
-        <a class="link-card" href="https://www.midjourney.com" target="_blank"><img src="images/midjourney.png" alt="Midjourney"><span class="label">Midjourney</span></a>
-        <a class="link-card" href="https://huggingface.co" target="_blank"><img src="images/huggingface.png" alt="Hugging Face"><span class="label">Hugging Face</span></a>
+        <div class="link-card" data-href="https://github.com"><span class="link-drag-handle">⠿</span><img src="images/github.png" alt="GitHub"><span class="label">GitHub</span></div>
+        <div class="link-card" data-href="https://chatgpt.com"><span class="link-drag-handle">⠿</span><img src="images/chatgpt.png" alt="ChatGPT"><span class="label">ChatGPT</span></div>
+        <div class="link-card" data-href="https://gemini.google.com"><span class="link-drag-handle">⠿</span><img src="images/gemini.png" alt="Gemini"><span class="label">Google Gemini</span></div>
+        <div class="link-card" data-href="https://grok.com"><span class="link-drag-handle">⠿</span><img src="images/grok.png" alt="Grok"><span class="label">Grok (xAI)</span></div>
+        <div class="link-card" data-href="https://claude.ai"><span class="link-drag-handle">⠿</span><img src="images/claude.png" alt="Claude"><span class="label">Claude</span></div>
+        <div class="link-card" data-href="https://copilot.microsoft.com"><span class="link-drag-handle">⠿</span><img src="images/copilot.png" alt="Copilot"><span class="label">Microsoft Copilot</span></div>
+        <div class="link-card" data-href="https://www.perplexity.ai"><span class="link-drag-handle">⠿</span><img src="images/perplexity.png" alt="Perplexity"><span class="label">Perplexity</span></div>
+        <div class="link-card" data-href="https://www.midjourney.com"><span class="link-drag-handle">⠿</span><img src="images/midjourney.png" alt="Midjourney"><span class="label">Midjourney</span></div>
+        <div class="link-card" data-href="https://huggingface.co"><span class="link-drag-handle">⠿</span><img src="images/huggingface.png" alt="Hugging Face"><span class="label">Hugging Face</span></div>
       </div>
     </div>
 
     <div class="widget section-widget" data-section-id="finance">
       <h2 class="section-drag-handle"><span class="drag-icon">⠿</span><span class="icon">💹</span> Finance &amp; Investing</h2>
       <div class="links-grid">
-        <a class="link-card" href="https://401k.fidelity.com" target="_blank"><img src="images/fidelity.gif" alt="Fidelity"><span class="label">401K</span></a>
-        <a class="link-card" href="https://robinhood.com/login" target="_blank"><img src="images/Robinhood.png" alt="Robinhood"><span class="label">Robinhood (cvhrao@gmail.com / S*%)</span></a>
-        <a class="link-card" href="https://www.Yahoo.com" target="_blank"><img src="images/Yahool.jpg" alt="Yahoo"><span class="label">Yahoo</span></a>
-        <a class="link-card" href="https://finance.yahoo.com" target="_blank"><img src="images/YahooFinance.jpg" alt="Yahoo Finance"><span class="label">Yahoo Finance</span></a>
-        <a class="link-card" href="https://www.google.com/finance" target="_blank"><img src="images/Google_Finance.png" alt="Google Finance"><span class="label">Google Finance</span></a>
-        <a class="link-card" href="https://finviz.com/" target="_blank"><img src="images/Finviz.png" alt="FinViz"><span class="label">FinViz</span></a>
+        <div class="link-card" data-href="https://401k.fidelity.com"><span class="link-drag-handle">⠿</span><img src="images/fidelity.gif" alt="Fidelity"><span class="label">401K</span></div>
+        <div class="link-card" data-href="https://robinhood.com/login"><span class="link-drag-handle">⠿</span><img src="images/Robinhood.png" alt="Robinhood"><span class="label">Robinhood (cvhrao@gmail.com / S*%)</span></div>
+        <div class="link-card" data-href="https://www.Yahoo.com"><span class="link-drag-handle">⠿</span><img src="images/Yahool.jpg" alt="Yahoo"><span class="label">Yahoo</span></div>
+        <div class="link-card" data-href="https://finance.yahoo.com"><span class="link-drag-handle">⠿</span><img src="images/YahooFinance.jpg" alt="Yahoo Finance"><span class="label">Yahoo Finance</span></div>
+        <div class="link-card" data-href="https://www.google.com/finance"><span class="link-drag-handle">⠿</span><img src="images/Google_Finance.png" alt="Google Finance"><span class="label">Google Finance</span></div>
+        <div class="link-card" data-href="https://finviz.com/"><span class="link-drag-handle">⠿</span><img src="images/Finviz.png" alt="FinViz"><span class="label">FinViz</span></div>
+        <div class="link-card" data-href="https://www.chase.com/"><span class="link-drag-handle">⠿</span><img src="images/Chase.png" alt="Chase"><span class="label">Chase (S@)</span></div>
       </div>
     </div>
 
     <div class="widget section-widget" data-section-id="banks">
       <h2 class="section-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🏦</span> Banks &amp; Credit Cards</h2>
       <div class="links-grid">
-        <a class="link-card" href="https://www.dcu.org/index.html" target="_blank"><img src="images/dcu.gif" alt="DCU"><span class="label">DCU ( 5017816 )</span></a>
-        <a class="link-card" href="https://www.discovercard.com/cardmembersvcs/loginlogout/app/ac_main" target="_blank"><img src="images/discover.gif" alt="Discover"><span class="label">Discover (cvhrao)</span></a>
-        <a class="link-card" href="https://www.americanexpress.com/" target="_blank"><img src="images/AmericanExpress.gif" alt="Amex"><span class="label">American Express (cvhrao1)</span></a>
-        <a class="link-card" href="https://www.chase.com/" target="_blank"><img src="images/Chase.png" alt="Chase"><span class="label">Chase (S@)</span></a>
-        <a class="link-card" href="https://www.kotak.com/j1001mp/netapp/MainPage.jsp" target="_blank"><img src="images/kotak.png" alt="Kotak"><span class="label">Kotak</span></a>
-        <a class="link-card" href="https://www.citi.com/" target="_blank"><img src="images/citi.png" alt="Citi"><span class="label">Citi (cvhrao69 S*%)</span></a>
+        <div class="link-card" data-href="https://www.dcu.org/index.html"><span class="link-drag-handle">⠿</span><img src="images/dcu.gif" alt="DCU"><span class="label">DCU ( 5017816 )</span></div>
+        <div class="link-card" data-href="https://www.discovercard.com/cardmembersvcs/loginlogout/app/ac_main"><span class="link-drag-handle">⠿</span><img src="images/discover.gif" alt="Discover"><span class="label">Discover (cvhrao)</span></div>
+        <div class="link-card" data-href="https://www.americanexpress.com/"><span class="link-drag-handle">⠿</span><img src="images/AmericanExpress.gif" alt="Amex"><span class="label">American Express (cvhrao1)</span></div>
+        <div class="link-card" data-href="https://www.chase.com/"><span class="link-drag-handle">⠿</span><img src="images/Chase.png" alt="Chase"><span class="label">Chase (S@)</span></div>
+        <div class="link-card" data-href="https://www.kotak.com/j1001mp/netapp/MainPage.jsp"><span class="link-drag-handle">⠿</span><img src="images/kotak.png" alt="Kotak"><span class="label">Kotak</span></div>
+        <div class="link-card" data-href="https://www.citi.com/"><span class="link-drag-handle">⠿</span><img src="images/citi.png" alt="Citi"><span class="label">Citi (cvhrao69 S*%)</span></div>
       </div>
     </div>
 
     <div class="widget section-widget" data-section-id="shopping">
       <h2 class="section-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🛒</span> Shopping &amp; Auto</h2>
       <div class="links-grid">
-        <a class="link-card" href="https://www.tesla.com/teslaaccount/product-finalize?rn=RN117109850" target="_blank"><img src="images/Tesla.jpeg" alt="Tesla"><span class="label">Tesla (cvhrao@g V*7)</span></a>
-        <a class="link-card" href="https://www.costco.com/" target="_blank"><img src="images/Costco.png" alt="Costco"><span class="label">Costco (cvhrao@g V*7)</span></a>
-        <a class="link-card" href="https://www.amazon.com/" target="_blank"><img src="images/Amazon.png" alt="Amazon"><span class="label">Amazon</span></a>
-        <a class="link-card" href="https://www.temu.com/" target="_blank"><img src="images/temu.png" alt="Temu"><span class="label">Temu</span></a>
+        <div class="link-card" data-href="https://www.tesla.com/teslaaccount/product-finalize?rn=RN117109850"><span class="link-drag-handle">⠿</span><img src="images/Tesla.jpeg" alt="Tesla"><span class="label">Tesla (cvhrao@g V*7)</span></div>
+        <div class="link-card" data-href="https://www.costco.com/"><span class="link-drag-handle">⠿</span><img src="images/Costco.png" alt="Costco"><span class="label">Costco (cvhrao@g V*7)</span></div>
+        <div class="link-card" data-href="https://www.amazon.com/"><span class="link-drag-handle">⠿</span><img src="images/Amazon.png" alt="Amazon"><span class="label">Amazon</span></div>
+        <div class="link-card" data-href="https://www.temu.com/"><span class="link-drag-handle">⠿</span><img src="images/temu.png" alt="Temu"><span class="label">Temu</span></div>
       </div>
     </div>
 
     <div class="widget section-widget" data-section-id="entertainment">
       <h2 class="section-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🎬</span> Entertainment</h2>
       <div class="links-grid">
-        <a class="link-card" href="https://play.hbomax.com/page/urn:hbo:page:home" target="_blank"><img src="images/HBO.png" alt="HBO Max"><span class="label">HBO Max</span></a>
-        <a class="link-card" href="https://www.hulu.com/profiles?next=/" target="_blank"><img src="images/Hulu.png" alt="Hulu"><span class="label">Hulu</span></a>
-        <a class="link-card" href="https://www.netflix.com/browse" target="_blank"><img src="images/Netflix.png" alt="Netflix"><span class="label">Netflix</span></a>
-        <a class="link-card" href="https://www.youtube.com" target="_blank"><img src="images/YouTube.jpg" alt="YouTube"><span class="label">YouTube</span></a>
-        <a class="link-card" href="https://www.disneyplus.com/home" target="_blank"><img src="images/disneyplus.png" alt="Disney+"><span class="label">Disney Plus</span></a>
-        <a class="link-card" href="https://www.amazon.com/gp/video/storefront" target="_blank"><img src="images/primevideo.png" alt="Prime Video"><span class="label">Amazon Prime Video</span></a>
+        <div class="link-card" data-href="https://play.hbomax.com/page/urn:hbo:page:home"><span class="link-drag-handle">⠿</span><img src="images/HBO.png" alt="HBO Max"><span class="label">HBO Max</span></div>
+        <div class="link-card" data-href="https://www.hulu.com/profiles?next=/"><span class="link-drag-handle">⠿</span><img src="images/Hulu.png" alt="Hulu"><span class="label">Hulu</span></div>
+        <div class="link-card" data-href="https://www.netflix.com/browse"><span class="link-drag-handle">⠿</span><img src="images/Netflix.png" alt="Netflix"><span class="label">Netflix</span></div>
+        <div class="link-card" data-href="https://www.youtube.com"><span class="link-drag-handle">⠿</span><img src="images/YouTube.jpg" alt="YouTube"><span class="label">YouTube</span></div>
+        <div class="link-card" data-href="https://www.disneyplus.com/home"><span class="link-drag-handle">⠿</span><img src="images/disneyplus.png" alt="Disney+"><span class="label">Disney Plus</span></div>
+        <div class="link-card" data-href="https://www.amazon.com/gp/video/storefront"><span class="link-drag-handle">⠿</span><img src="images/primevideo.png" alt="Prime Video"><span class="label">Amazon Prime Video</span></div>
       </div>
     </div>
 
@@ -1351,6 +1368,93 @@
     }
 
     // ── Section Drag & Drop ──
+        // ── Link Card Drag & Drop ──
+        function getSectionLinksOrder(sectionId) {
+          const saved = localStorage.getItem('section_links_order_' + sectionId);
+          if (saved) try { return JSON.parse(saved); } catch {}
+          return null;
+        }
+
+        function saveSectionLinksOrder(sectionId, order) {
+          localStorage.setItem('section_links_order_' + sectionId, JSON.stringify(order));
+          // Optionally, POST to server for persistence (not implemented here)
+        }
+
+        function applySectionLinksOrder(sectionId) {
+          const grid = document.querySelector('.section-widget[data-section-id="' + sectionId + '"] .links-grid');
+          if (!grid) return;
+          const order = getSectionLinksOrder(sectionId);
+          if (!order) return;
+          const cards = Array.from(grid.children);
+          order.forEach(href => {
+            const card = cards.find(c => c.getAttribute('href') === href);
+            if (card) grid.appendChild(card);
+          });
+        }
+
+        function initLinksDrag() {
+          document.querySelectorAll('.section-widget').forEach(section => {
+            const grid = section.querySelector('.links-grid');
+            if (!grid) return;
+            const sectionId = section.dataset.sectionId;
+            let dragged = null;
+            grid.querySelectorAll('.link-card').forEach(card => {
+              card.setAttribute('draggable', 'true');
+              // Open link on click (not drag)
+              card.addEventListener('click', e => {
+                if (!card.classList.contains('dragging')) {
+                  const href = card.getAttribute('data-href');
+                  if (href) window.open(href, '_blank');
+                }
+              });
+              const handle = card.querySelector('.link-drag-handle');
+              handle.addEventListener('mousedown', e => {
+                card.setAttribute('draggable', 'true');
+                e.stopPropagation();
+              });
+              handle.addEventListener('mouseup', e => {
+                card.removeAttribute('draggable');
+                e.stopPropagation();
+              });
+              card.addEventListener('dragstart', e => {
+                dragged = card;
+                card.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+              });
+              card.addEventListener('dragend', () => {
+                card.classList.remove('dragging');
+                card.removeAttribute('draggable');
+                grid.querySelectorAll('.link-card').forEach(c => c.classList.remove('drag-over'));
+                dragged = null;
+                // Save order
+                const order = Array.from(grid.children).map(c => c.getAttribute('data-href'));
+                saveSectionLinksOrder(sectionId, order);
+              });
+              card.addEventListener('dragover', e => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                if (card !== dragged) card.classList.add('drag-over');
+              });
+              card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+              card.addEventListener('drop', e => {
+                e.preventDefault();
+                card.classList.remove('drag-over');
+                if (dragged && dragged !== card) {
+                  const cards = Array.from(grid.children);
+                  const fromIdx = cards.indexOf(dragged);
+                  const toIdx = cards.indexOf(card);
+                  if (fromIdx < toIdx) {
+                    grid.insertBefore(dragged, card.nextSibling);
+                  } else {
+                    grid.insertBefore(dragged, card);
+                  }
+                }
+              });
+            });
+            // On load, apply saved order
+            applySectionLinksOrder(sectionId);
+          });
+        }
     let draggedSection = null;
 
     function initSectionDrag() {
@@ -1448,6 +1552,7 @@
       await initWatchlistFromFile();
       await loadSectionOrder();
       initSectionDrag();
+      initLinksDrag();
       fetchMarketData();
       fetchWatchlistData();
     })();
