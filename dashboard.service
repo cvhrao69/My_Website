@@ -1,0 +1,14 @@
+[Unit]
+Description=Personal Dashboard Web Server
+After=network.target
+
+[Service]
+Type=simple
+User=raoc
+WorkingDirectory=/home/raoc/My_Website
+ExecStart=/usr/bin/python3 /home/raoc/My_Website/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
