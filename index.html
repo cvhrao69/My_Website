@@ -318,6 +318,9 @@
       padding-left: 12px;
       margin-left: -20px;
       padding-right: 0;
+      display: flex;
+      justify-content: center;
+      text-align: center;
     }
     .section-widget[data-section-id="general"] h2   { border-color: #64b5f6; }
     .section-widget[data-section-id="banks"] h2     { border-color: #ef5350; }
@@ -350,10 +353,11 @@
 
     /* ── Link Cards Grid ── */
     .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 10px;
+      justify-content: center;
     }
 
     .link-card {
@@ -368,6 +372,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       position: relative;
     }
@@ -396,6 +401,8 @@
       height: 56px;
       object-fit: contain;
       border-radius: 8px;
+      display: block;
+      margin: 0 auto;
     }
     .link-card .label {
       font-size: 13px;
@@ -1307,6 +1314,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       const inp = document.getElementById('wl-input');
       if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') addWatchlistStock(); });
+
+      document.querySelectorAll('.link-card img').forEach(img => {
+        img.loading = 'lazy';
+        img.decoding = 'async';
+      });
     });
 
     function renderWatchlist(results) {
