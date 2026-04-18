@@ -73,6 +73,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_post_section_order()
         elif self.path == "/api/launch":
             self.handle_launch()
+        elif self.path == "/api/track":
+            self.handle_track()
         else:
             self.send_error(404)
 
@@ -85,6 +87,22 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         elif path == "/" or path.endswith(".html"):
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
+
+    def handle_track(self):
+        """Log which icon was clicked and by which IP."""
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            data = json.loads(body)
+            label = data.get("label", "unknown")
+            href = data.get("href", "")
+            client_ip = self.client_address[0] if self.client_address else "unknown"
+            print(f"[{self.log_date_time_string()}] CLICK  {client_ip}  →  {label}  ({href})")
+            self.send_response(204)
+            self.end_headers()
+        except Exception:
+            self.send_response(204)
+            self.end_headers()
 
     def handle_launch(self):
         """Launch a whitelisted local desktop application."""

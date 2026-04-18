@@ -393,6 +393,19 @@
       border-top: 3px solid var(--btn-color);
     }
 
+    /* ── Widget swap drag handles ── */
+    .widget-drag-handle {
+      cursor: grab;
+      user-select: none;
+    }
+    .widget-drag-handle:active { cursor: grabbing; }
+    .widget-drag-handle .drag-icon { opacity: 0.4; transition: opacity 0.2s; }
+    .widget-drag-handle:hover .drag-icon { opacity: 0.9; }
+    .widget.widget-dragging { opacity: 0.4; transform: scale(0.98); }
+    .widget.widget-drag-over { outline: 2px dashed var(--btn-color); outline-offset: 3px; }
+    .weather-widget { cursor: pointer; }
+    .weather-widget:active { opacity: 0.85; }
+
     /* ── Link Cards Grid ── */
     .links-grid {
       display: flex;
@@ -564,7 +577,7 @@
 
     <!-- World Clocks -->
     <div class="widget" style="grid-column: span 2;">
-      <h2><span class="icon">🕐</span> World Clocks</h2>
+      <h2 class="widget-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🕐</span> World Clocks</h2>
       <div class="clocks-grid">
         <div class="clock-item">
           <div class="zone-label">Eastern (ET)</div>
@@ -600,8 +613,8 @@
     </div>
 
     <!-- Weather -->
-    <div class="widget" style="grid-column: span 2;">
-      <h2><span class="icon">🌤️</span> Current Weather <small id="weather-city" style="color:#666;margin-left:auto;font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;"></small></h2>
+    <div class="widget weather-widget" id="weather-widget" style="grid-column: span 2;">
+      <h2 class="widget-drag-handle"><span class="drag-icon">⠿</span><span class="icon">🌤️</span> Current Weather <small id="weather-city" style="color:#666;margin-left:auto;font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;"></small></h2>
       <div class="weather-main">
         <span class="weather-icon" id="weather-icon">⏳</span>
         <div>
@@ -629,8 +642,8 @@
   <div class="market-row">
     <!-- Market Status -->
     <div class="widget">
-      <h2>
-        <span class="icon">📈</span> Market Status
+      <h2 class="widget-drag-handle">
+        <span class="drag-icon">⠿</span><span class="icon">📈</span> Market Status
         <span class="market-status-badge" id="market-badge">--</span>
       </h2>
       <div class="market-grid" id="market-grid">
@@ -650,7 +663,7 @@
     <!-- My Watchlist -->
     <div class="widget">
       <div class="watchlist-header">
-        <h2><span class="icon">⭐</span> My Watchlist</h2>
+        <h2 class="widget-drag-handle"><span class="drag-icon">⠿</span><span class="icon">⭐</span> My Watchlist</h2>
         <div class="watchlist-controls">
           <input type="text" id="wl-input" placeholder="e.g. AAPL" maxlength="10">
           <button onclick="addWatchlistStock()">+ Add</button>
@@ -706,7 +719,6 @@
         <div class="link-card" data-href="https://www.google.com/finance"><span class="link-drag-handle">⠿</span><img src="images/Google_Finance.png" alt="Google Finance"><span class="label">Google Finance</span></div>
         <div class="link-card" data-href="https://finviz.com/"><span class="link-drag-handle">⠿</span><img src="images/Finviz.png" alt="FinViz"><span class="label">FinViz</span></div>
         <div class="link-card" data-href="https://www.chase.com/"><span class="link-drag-handle">⠿</span><img src="images/Chase.png" alt="Chase"><span class="label">Chase (S@)</span></div>
-        <div class="link-card" data-launch="stock_calc"><span class="link-drag-handle">⠿</span><span class="launch-badge">local app</span><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#66bb6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="label">Stock Calculator</span></div>
       </div>
     </div>
 
@@ -741,6 +753,7 @@
         <div class="link-card" data-href="https://www.youtube.com"><span class="link-drag-handle">⠿</span><img src="images/YouTube.jpg" alt="YouTube"><span class="label">YouTube</span></div>
         <div class="link-card" data-href="https://www.disneyplus.com/home"><span class="link-drag-handle">⠿</span><img src="images/disneyplus.png" alt="Disney+"><span class="label">Disney Plus</span></div>
         <div class="link-card" data-href="https://www.amazon.com/gp/video/storefront"><span class="link-drag-handle">⠿</span><img src="images/primevideo.png" alt="Prime Video"><span class="label">Amazon Prime Video</span></div>
+        <div class="link-card" data-href="https://www.amazon.com/photos/"><span class="link-drag-handle">⠿</span><img src="images/Amazon.png" alt="Amazon Photos"><span class="label">Amazon Photos</span></div>
       </div>
     </div>
 
@@ -1460,6 +1473,13 @@
                 if (!card.classList.contains('dragging')) {
                   const launch = card.getAttribute('data-launch');
                   const href = card.getAttribute('data-href');
+                  const labelEl = card.querySelector('.label');
+                  const label = labelEl ? labelEl.textContent.trim() : (href || launch || 'unknown');
+                  fetch('/api/track', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({label, href: href || launch})
+                  }).catch(() => {});
                   if (launch) launchApp(launch);
                   else if (href) window.open(href, '_blank');
                 }
@@ -1614,6 +1634,10 @@
       fetchWatchlistData();
     })();
 
+    // Init widget swap & weather click independently (no async deps)
+    initWidgetSwap('.top-bar');
+    initWidgetSwap('.market-row');
+    initWeatherClick();
 
 
     setInterval(updateClocks, 1000);
@@ -1629,6 +1653,70 @@
         fetchWatchlistData();
       }
     }, 30000);
+
+    // ── Widget swap (top-bar & market-row) ──
+    let draggedWidget = null;
+
+    function initWidgetSwap(containerSelector) {
+      const container = document.querySelector(containerSelector);
+      if (!container) return;
+      const widgets = container.querySelectorAll(':scope > .widget');
+
+      widgets.forEach(w => {
+        const handle = w.querySelector('.widget-drag-handle');
+        if (!handle) return;
+
+        handle.addEventListener('mousedown', () => w.setAttribute('draggable', 'true'));
+        handle.addEventListener('mouseup', () => w.removeAttribute('draggable'));
+
+        w.addEventListener('dragstart', e => {
+          draggedWidget = w;
+          w.classList.add('widget-dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+
+        w.addEventListener('dragend', () => {
+          w.classList.remove('widget-dragging');
+          w.removeAttribute('draggable');
+          container.querySelectorAll(':scope > .widget').forEach(el => el.classList.remove('widget-drag-over'));
+          draggedWidget = null;
+        });
+
+        w.addEventListener('dragover', e => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          if (w !== draggedWidget) w.classList.add('widget-drag-over');
+        });
+
+        w.addEventListener('dragleave', () => w.classList.remove('widget-drag-over'));
+
+        w.addEventListener('drop', e => {
+          e.preventDefault();
+          w.classList.remove('widget-drag-over');
+          if (draggedWidget && draggedWidget !== w) {
+            const allWidgets = [...container.querySelectorAll(':scope > .widget')];
+            const fromIdx = allWidgets.indexOf(draggedWidget);
+            const toIdx = allWidgets.indexOf(w);
+            if (fromIdx < toIdx) {
+              container.insertBefore(draggedWidget, w.nextSibling);
+            } else {
+              container.insertBefore(draggedWidget, w);
+            }
+          }
+        });
+      });
+    }
+
+    // ── Weather widget click → weather.com ──
+    function initWeatherClick() {
+      const ww = document.getElementById('weather-widget');
+      if (!ww) return;
+      ww.addEventListener('click', e => {
+        if (!ww.classList.contains('widget-dragging') && !e.target.closest('.widget-drag-handle')) {
+          window.open('https://weather.com', '_blank');
+        }
+      });
+    }
 
     // ── App launcher ──
     let _toastTimer = null;
