@@ -194,6 +194,48 @@
     .hour-item .h-temp { font-size: 13px; font-weight: 600; color: var(--text-heading); }
     .hour-item .h-rain { font-size: 9px; color: #64b5f6; }
 
+    /* ── Launch-card variant (local app triggers) ── */
+    .link-card[data-launch] {
+      border-color: rgba(102,187,106,0.35);
+    }
+    .link-card[data-launch]:hover {
+      border-color: rgba(102,187,106,0.7);
+      box-shadow: 0 6px 24px rgba(102,187,106,0.2);
+    }
+    .link-card[data-launch] .launch-badge {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 9px;
+      color: #66bb6a;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* ── Toast notification ── */
+    #launch-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(30,30,50,0.95);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e0e0e0;
+      padding: 10px 22px;
+      border-radius: 24px;
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+    #launch-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* ── SVG icon for link cards without images ── */
     .link-card .svg-icon {
       width: 56px;
@@ -390,7 +432,6 @@
     .link-card:hover .link-drag-handle { opacity: 0.8; }
     .link-card.dragging { opacity: 0.4; }
     .link-card.drag-over { border: 2px dashed var(--btn-color); }
-    }
     .link-card:hover {
       transform: translateY(-4px);
       background: var(--card-hover-bg);
@@ -636,6 +677,7 @@
         <div class="link-card" data-href="https://drive.google.com/"><span class="link-drag-handle">⠿</span><img src="images/google_drive.png" alt="Google Drive"><span class="label">Google Drive</span></div>
         <div class="link-card" data-href="https://calendar.google.com/"><span class="link-drag-handle">⠿</span><img src="images/google_calendar.png" alt="Google Calendar"><span class="label">Google Calendar</span></div>
         <div class="link-card" data-href="https://www.calculator.net/"><span class="link-drag-handle">⠿</span><img src="images/calculator.png" alt="Calculator"><span class="label">Calculator</span></div>
+        <div class="link-card" data-href="https://www.deshkeyboard.com/telugu-typing/"><span class="link-drag-handle">⠿</span><svg viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg" style="width:160px;height:56px;display:block;margin:0 auto"><text x="50%" y="48" text-anchor="middle" font-family="'Noto Sans Telugu','Gautami',serif" font-size="46" fill="#f9a825" font-weight="700">తె</text></svg><span class="label">Telugu Typing</span></div>
       </div>
     </div>
 
@@ -664,6 +706,7 @@
         <div class="link-card" data-href="https://www.google.com/finance"><span class="link-drag-handle">⠿</span><img src="images/Google_Finance.png" alt="Google Finance"><span class="label">Google Finance</span></div>
         <div class="link-card" data-href="https://finviz.com/"><span class="link-drag-handle">⠿</span><img src="images/Finviz.png" alt="FinViz"><span class="label">FinViz</span></div>
         <div class="link-card" data-href="https://www.chase.com/"><span class="link-drag-handle">⠿</span><img src="images/Chase.png" alt="Chase"><span class="label">Chase (S@)</span></div>
+        <div class="link-card" data-launch="stock_calc"><span class="link-drag-handle">⠿</span><span class="launch-badge">local app</span><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#66bb6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="label">Stock Calculator</span></div>
       </div>
     </div>
 
@@ -1415,8 +1458,10 @@
               // Open link on click (not drag)
               card.addEventListener('click', e => {
                 if (!card.classList.contains('dragging')) {
+                  const launch = card.getAttribute('data-launch');
                   const href = card.getAttribute('data-href');
-                  if (href) window.open(href, '_blank');
+                  if (launch) launchApp(launch);
+                  else if (href) window.open(href, '_blank');
                 }
               });
               const handle = card.querySelector('.link-drag-handle');
@@ -1584,6 +1629,39 @@
         fetchWatchlistData();
       }
     }, 30000);
+
+    // ── App launcher ──
+    let _toastTimer = null;
+    function showToast(msg) {
+      let t = document.getElementById('launch-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'launch-toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    async function launchApp(appKey) {
+      showToast('\u{1F680} Launching\u2026');
+      try {
+        const res = await fetch('/api/launch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ app: appKey })
+        });
+        if (res.ok) {
+          showToast('\u2705 Stock Calculator launched');
+        } else {
+          showToast('\u26A0\uFE0F Launch failed (server error)');
+        }
+      } catch(e) {
+        showToast('\u26A0\uFE0F Launch failed: ' + e.message);
+      }
+    }
   </script>
 
 </body>

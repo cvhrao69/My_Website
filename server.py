@@ -9,6 +9,7 @@ import http.server
 import json
 import os
 import socket
+import subprocess
 import threading
 import time
 import urllib.request
@@ -17,6 +18,12 @@ import urllib.error
 
 PORT = 8080
 YAHOO_URL = "https://query1.finance.yahoo.com/v7/finance/quote"
+
+# Whitelist of local apps that can be launched from the dashboard.
+# Each value is the argv list passed to subprocess.Popen.
+LAUNCH_APPS = {
+    "stock_calc": ["bash", "/Personal/AI/AI_Applications/Stock_Calc_V35.sh"],
+}
 SECTION_ORDER_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "section_order.json")
 QUOTE_CACHE_TTL_SECONDS = 5
 QUOTE_CACHE = {}
@@ -64,6 +71,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/api/section-order":
             self.handle_post_section_order()
+        elif self.path == "/api/launch":
+            self.handle_launch()
         else:
             self.send_error(404)
 
@@ -76,6 +85,31 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         elif path == "/" or path.endswith(".html"):
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
+
+    def handle_launch(self):
+        """Launch a whitelisted local desktop application."""
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            data = json.loads(body)
+            app_key = data.get("app", "")
+            cmd = LAUNCH_APPS.get(app_key)
+            if not cmd:
+                self.send_error(400, "Unknown app")
+                return
+            subprocess.Popen(
+                cmd,
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.write_response_body(json.dumps({"ok": True}).encode())
+        except Exception as e:
+            self.send_error(400, str(e))
 
     def handle_get_section_order(self):
         try:
